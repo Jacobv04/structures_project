@@ -32,6 +32,11 @@ class SinglyLinkedList:
         if self.head is None:
             return None
         temp = self.head.value
+        if self.head == self.tail:
+            self.head = None
+            self.tail = None
+            self._size -= 1
+            return temp
         self.head = self.head.next_node
         if self.head is None:
             self.tail = None
@@ -134,6 +139,11 @@ class DoublyLinkedList(SinglyLinkedList):
         if self.head is None:
             return None
         temp = self.head.value
+        if self.head is self.tail:
+            self.head = None
+            self.tail = None
+            self._size -= 1
+            return temp
         self.head = self.head.next_node
         if self.head is None:
             self.tail = None
@@ -146,6 +156,11 @@ class DoublyLinkedList(SinglyLinkedList):
         if self.tail is None:
             return None
         temp = self.tail.value
+        if self.head is self.tail:
+            self.head = None
+            self.tail = None
+            self._size -= 1
+            return temp
         self.tail = self.tail.previous_node
         if self.tail is None:
             self.head = None

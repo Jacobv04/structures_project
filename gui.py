@@ -5,7 +5,7 @@ import tkinter as tk
 if __name__ == '__main__':
 
     # --------------------
-    # DANE
+    # region DANE
     # --------------------
 
     structures = {
@@ -17,8 +17,9 @@ if __name__ == '__main__':
         "Stack LIFO": StackLIFO()
     }
 
+    # endregion
     # --------------------
-    # FUNKCJE
+    # region FUNKCJE
     # --------------------
 
     def refresh_view():
@@ -159,6 +160,7 @@ if __name__ == '__main__':
         canvas.delete("all")
 
         current = structures[structure_var.get()]
+        structure = structure_var.get()
 
         if not hasattr(current, "to_list"):
             return
@@ -182,6 +184,7 @@ if __name__ == '__main__':
             )
 
             if i < len(values) - 1:
+
                 canvas.create_line(
                     x + 60,
                     y + 20,
@@ -190,9 +193,95 @@ if __name__ == '__main__':
                     arrow=tk.LAST
                 )
 
+                if structure in (
+                        "Doubly Linked List",
+                        "Circular DLL"
+                ):
+                    canvas.create_line(
+                        x + 120,
+                        y + 30,
+                        x + 60,
+                        y + 30,
+                        arrow=tk.LAST
+                    )
+        if structure in (
+                "Circular SLL",
+                "Circular DLL"
+        ) and len(values) > 0:
+            first_x = 50
+            first_y = 100
+            last_x = 50 + (len(values) - 1) * 120
+            last_y = 100
 
+            canvas.create_line(
+                last_x + 60,  # prawa krawędź tail
+                last_y + 20,
+                last_x + 90,
+                last_y + 20
+            )
+
+            canvas.create_line(
+                last_x + 90,
+                last_y + 20,
+                last_x + 90,
+                last_y + 80
+            )
+
+            canvas.create_line(
+                last_x + 90,
+                last_y + 80,
+                first_x + 30,
+                last_y + 80
+            )
+
+            canvas.create_line(
+                first_x + 30,
+                last_y + 80,
+                first_x + 30,
+                first_y + 40,
+                arrow=tk.LAST
+            )
+
+        if structure == "Circular DLL" and len(values) > 0:
+            first_x = 50
+            first_y = 100
+
+            last_x = 50 + (len(values) - 1) * 120
+            last_y = 100
+
+            canvas.create_line(
+                first_x,  # lewa krawędź head
+                first_y + 20,
+                first_x - 30,
+                first_y + 20
+            )
+
+            canvas.create_line(
+                first_x - 30,
+                first_y + 20,
+                first_x - 30,
+                first_y - 40
+            )
+
+            canvas.create_line(
+                first_x - 30,
+                first_y - 40,
+                last_x + 30,
+                first_y - 40
+            )
+
+            canvas.create_line(
+                last_x + 30,
+                first_y - 40,
+                last_x + 30,
+                first_y,
+                arrow=tk.LAST
+            )
+
+
+    # endregion
     # --------------------
-    # OKNO
+    # region OKNO
     # --------------------
 
     app_window = tk.Tk()
@@ -202,8 +291,9 @@ if __name__ == '__main__':
     app_window.grid_columnconfigure(1, weight=1)
     app_window.grid_rowconfigure(0, weight=1)
 
+    # endregion
     # --------------------
-    # KONTENERY
+    # region KONTENERY
     # --------------------
 
     control_frame = tk.Frame(
@@ -230,8 +320,9 @@ if __name__ == '__main__':
         sticky="nsew"
     )
 
+    # endregion
     # --------------------
-    # WIDGETY
+    # region WIDGETY
     # --------------------
 
     structure_label = tk.Label(
@@ -344,8 +435,9 @@ if __name__ == '__main__':
         arrow=tk.LAST
     )
 
+    # endregion
     # --------------------
-    # UKŁAD
+    # region UKŁAD
     # --------------------
 
     structure_label.grid(row=0, column=0, sticky="w")
@@ -367,6 +459,8 @@ if __name__ == '__main__':
     result_label.grid(row=10, column=0, sticky="w", pady=10)
 
     error_label.grid(row=11, column=0, sticky="w")
+
+    # endregion
 
     refresh_view()
 
